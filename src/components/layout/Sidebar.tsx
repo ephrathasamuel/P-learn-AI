@@ -22,8 +22,8 @@ export const Sidebar = ({ onClose }: { onClose?: () => void }) => (
   <div className="flex flex-col h-full bg-slate-900 text-slate-300">
     <div className="p-4 flex items-center justify-between border-b border-slate-800">
       <h1 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-        <BrainCircuit className="text-blue-500" size={22} />
-        P-Learn <span className="text-blue-500">AI</span>
+        <span className="h-3.5 w-3.5 rounded-full bg-sun" aria-hidden="true" />
+        P-learn
       </h1>
       {onClose && <button onClick={onClose} className="lg:hidden text-slate-400 hover:text-white"><X size={20} /></button>}
     </div>
@@ -36,7 +36,7 @@ export const Sidebar = ({ onClose }: { onClose?: () => void }) => (
       ))}
     </nav>
     <div className="mt-auto pt-4 border-t border-slate-800 px-3 py-3">
-      <p className="text-xs text-slate-600 text-center">P-Learn AI v0.1.0</p>
+      <p className="text-xs text-slate-500 text-center">P-learn v0.1.0</p>
     </div>
   </div>
 );

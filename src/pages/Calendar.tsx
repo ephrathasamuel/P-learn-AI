@@ -191,7 +191,7 @@ export function Calendar() {
                 <div 
                   key={i} 
                   onClick={() => day && setSelectedDay(day)}
-                  className={`min-h-[80px] p-2 border rounded-md relative ${cell.isCurrentMonth ? bgColor : 'bg-slate-900/50 border-transparent'} ${borderColor} ${day ? 'cursor-pointer hover:brightness-125 transition-all' : ''} ${selectedDay?.id === day?.id ? 'ring-2 ring-blue-500' : ''}`}
+                  className={`min-h-[80px] p-2 border rounded-md relative ${cell.isCurrentMonth ? bgColor : 'bg-slate-900/50 border-transparent'} ${borderColor} ${day ? 'cursor-pointer hover:brightness-125 transition-all' : ''} ${day && selectedDay?.id === day.id ? 'ring-2 ring-blue-500' : ''}`}
                 >
                   {cell.date && (
                     <span className={`text-xs font-medium absolute top-2 right-2 ${textColor}`}>

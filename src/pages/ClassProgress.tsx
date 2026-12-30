@@ -62,16 +62,16 @@ const ClassProgress = () => {
         <input id="class-day" type="range" min={1} max={DAYS} value={day} onChange={e => setDay(Number(e.target.value))} className="w-full h-11 accent-blue-500" />
       </div>
 
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 overflow-x-auto scrollbar-thin">
+      <div className="bg-ink rounded-3xl p-5 overflow-x-auto scrollbar-thin">
         <div className="min-w-[720px] space-y-3">
           {[you, ...students].map(s => (
             <div key={s.name} className="flex items-center gap-1.5">
-              <span className="w-16 shrink-0 text-sm text-slate-200">{s.name}</span>
+              <span className="w-16 shrink-0 text-sm text-[#F6F7FB]">{s.name}</span>
               {s.results.map((r, i) => (
                 <span key={i} title={`Day ${i + 1}: ${LABEL[r ?? 'none']}`}
-                  className={`flex-1 aspect-square rounded-full border-2 ${r === 'right' ? 'bg-amber-400 border-amber-400' : r === 'wrong' ? 'bg-blue-400 border-blue-400' : 'border-slate-600'}`} />
+                  className={`flex-1 aspect-square rounded-full border-2 ${r === 'right' ? 'bg-sun border-sun' : r === 'wrong' ? 'bg-[#8FA3DC] border-[#8FA3DC]' : 'border-[#5468AE]'}`} />
               ))}
-              <span className="w-12 shrink-0 text-right text-sm font-semibold text-slate-200">{s.percent === null ? '–' : `${s.percent}%`}</span>
+              <span className="w-12 shrink-0 text-right text-sm font-semibold text-[#F6F7FB]">{s.percent === null ? '–' : `${s.percent}%`}</span>
             </div>
           ))}
         </div>

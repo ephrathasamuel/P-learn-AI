@@ -9,11 +9,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'P-Learn AI',
-        short_name: 'P-Learn',
+        name: 'P-learn',
+        short_name: 'P-learn',
         description: 'Personal AI Study Tutor — your learning operating system',
         theme_color: '#1d4ed8',
-        background_color: '#0f172a',
+        background_color: '#F4F5FB',
         display: 'standalone',
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },

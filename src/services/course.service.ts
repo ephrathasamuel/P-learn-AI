@@ -168,12 +168,13 @@ export class CourseService {
 
   private async createDay(courseId: string, moduleId: string, weekId: string, dNode: ParsedCurriculumNode, dayNumber: number, weekDayNum: number) {
     const dayId = generateId();
+    const topic = dNode.content.replace(/^(?:day|session|lesson|class)\s+\w+\s*[:\-–]?\s*/i, '') || dNode.content;
     const objectives = dNode.children.filter(c => c.type === 'objective').map(c => c.content);
     const day: StudyDay = {
       id: dayId, courseId, moduleId, weekId,
       dayNumber, weekDayNumber: weekDayNum,
-      title: `Day ${dayNumber}: ${dNode.content}`,
-      topic: dNode.content, description: '',
+      title: `Day ${dayNumber}: ${topic}`,
+      topic, description: '',
       confidenceScore: dNode.confidence, confidenceReason: dNode.confidenceReason,
       learningObjectives: objectives, estimatedMinutes: 120,
       skills: [], scheduledDate: null, originalScheduledDate: null,

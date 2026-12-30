@@ -12,7 +12,7 @@ interface AppState {
 export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
-      theme: 'dark', setTheme: (theme) => set({ theme }),
+      theme: 'light', setTheme: (theme) => set({ theme }),
       activeCourseId: null, setActiveCourseId: (id) => set({ activeCourseId: id }),
       isAIAvailable: false, setAIAvailable: (v) => set({ isAIAvailable: v }),
       isOnline: navigator.onLine, setOnline: (v) => set({ isOnline: v }),

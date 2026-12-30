@@ -4,6 +4,7 @@ import { Upload, FileText, CheckCircle, Loader2 } from 'lucide-react';
 import { documentExtractorService } from '@/services/document-extractor.service';
 import { curriculumParserService } from '@/services/curriculum-parser.service';
 import { courseService } from '@/services/course.service';
+import { useAppStore } from '@/stores/app.store';
 import type { ParsedCurriculum, ParsedCurriculumNode } from '@/types';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 
@@ -222,6 +223,7 @@ function countUnreviewedFlagged(nodes: ParsedCurriculumNode[]): number {
 // ─── Main Curriculum Page ─────────────────────────────────────────────────────
 const Curriculum = () => {
   const navigate = useNavigate();
+  const setActiveCourseId = useAppStore((s) => s.setActiveCourseId);
   const [step, setStep] = useState<ImportStep>('idle');
   const [parsed, setParsed] = useState<ParsedCurriculum | null>(null);
   const [fileName, setFileName] = useState('');
@@ -242,7 +244,7 @@ const Curriculum = () => {
     setStep('saving');
     try {
       const courseId = await courseService.createCourseFromParsed(reviewed);
-      void courseId;
+      setActiveCourseId(courseId);
       setStep('done');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to save curriculum');

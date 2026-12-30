@@ -20,7 +20,17 @@ const Settings = () => {
       const p = await userService.getProfile();
       if (p) setProfile(p);
       const s = await settingsRepository.get();
-      if (s) setSettings(s);
+      if (s) {
+        setSettings(s);
+      } else {
+        const defaults: AppSettings = {
+          id: 'app-settings', theme: 'light', activeCourseId: null, youtubeApiKey: null,
+          ollamaBaseUrl: 'http://localhost:11434', ollamaModel: 'qwen2.5-coder',
+          notificationsEnabled: false, dailyReminderTime: null, updatedAt: new Date().toISOString(),
+        };
+        await settingsRepository.save(defaults);
+        setSettings(defaults);
+      }
     };
     loadData();
   }, []);

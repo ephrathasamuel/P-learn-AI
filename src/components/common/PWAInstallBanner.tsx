@@ -39,7 +39,7 @@ export function PWAInstallBanner() {
         <Download size={16} className="text-blue-400" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-white">Install P-Learn AI</p>
+        <p className="text-sm font-medium text-white">Install P-learn</p>
         <p className="text-xs text-slate-400">Add to home screen for offline access</p>
       </div>
       <button onClick={handleInstall} className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg flex-shrink-0">

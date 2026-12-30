@@ -105,7 +105,7 @@ export function Today() {
   if (!activeCourseId) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-center p-8">
-        <h2 className="text-2xl font-bold mb-4">Welcome to P-Learn AI</h2>
+        <h2 className="text-2xl font-bold mb-4">Welcome to P-learn</h2>
         <p className="text-slate-400 mb-8 max-w-md">You haven't selected an active course yet. Import a curriculum to get started with your daily study plan.</p>
         <Link to="/curriculum" className="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">
           Go to Curriculum

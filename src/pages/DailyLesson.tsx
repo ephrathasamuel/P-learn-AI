@@ -4,7 +4,7 @@ import { DAILY_TOPICS } from '@/data/daily-lessons';
 import { dailyLessonService, RETURN_AFTER_DAYS } from '@/services/daily-lesson.service';
 import { useDailyStore } from '@/stores/daily.store';
 
-const bubble = 'max-w-[88%] self-start rounded-2xl rounded-bl-sm bg-slate-800 px-4 py-3 text-slate-100';
+const bubble = 'max-w-[88%] self-start rounded-2xl rounded-bl-sm bg-slate-900 px-4 py-3 text-slate-100';
 
 const DailyLesson = () => {
   const { daily, chooseTopic, answer, nextDay } = useDailyStore();
@@ -48,10 +48,10 @@ const DailyLesson = () => {
         <p className="text-sm text-slate-400">Preview of the Telegram lesson. In real use, one message arrives each day.</p>
       </div>
 
-      <div className="h-[600px] flex flex-col overflow-hidden rounded-3xl border-4 border-slate-700 bg-slate-950">
+      <div className="h-[600px] flex flex-col overflow-hidden rounded-[2.5rem] border-[10px] border-[#050A1C] bg-chat">
         <div className="flex items-center gap-3 border-b border-slate-800 bg-slate-900 px-4 py-3">
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-amber-400 font-bold text-slate-950">P</span>
-          <span className="font-semibold text-white">P-Learn</span>
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-sun font-bold text-ink">P</span>
+          <span className="font-semibold text-white">P-learn</span>
         </div>
         <div ref={chatRef} className="flex flex-1 flex-col gap-3 overflow-y-auto p-4 scrollbar-thin">
           {daily.entries.map(entry => {
@@ -71,7 +71,7 @@ const DailyLesson = () => {
                       <div className="flex flex-wrap gap-2">
                         {lesson.options.map((option, i) => (
                           <button key={option} onClick={() => answer(i)}
-                            className="flex-1 min-w-[30%] rounded-xl border border-blue-500/50 px-3 py-2.5 font-semibold text-blue-300 hover:bg-blue-600/20 transition-colors">
+                            className="flex-1 min-w-[30%] rounded-xl bg-slate-950 px-3 py-2.5 font-bold text-blue-400 hover:bg-slate-900 transition-colors">
                             {option}
                           </button>
                         ))}

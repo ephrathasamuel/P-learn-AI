@@ -23,7 +23,7 @@ export const Onboarding = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-xl p-8 max-w-md w-full">
         <div className="flex items-center gap-3 mb-6">
           <div className="p-2 bg-blue-600/20 rounded-lg"><BrainCircuit className="text-blue-400" size={28} /></div>
-          <div><h1 className="text-2xl font-bold text-white">P-Learn AI</h1><p className="text-slate-400 text-sm">Your personal learning OS</p></div>
+          <div><h1 className="text-2xl font-bold text-white">P-learn</h1><p className="text-slate-400 text-sm">Your personal learning OS</p></div>
         </div>
 
         {step === 1 && (
@@ -39,7 +39,7 @@ export const Onboarding = () => {
         {step === 2 && (
           <div>
             <h2 className="text-lg font-semibold text-white mb-1">AI Setup</h2>
-            <p className="text-slate-400 text-sm mb-4">P-Learn AI works best with a local Ollama model. You can set this up later in Settings.</p>
+            <p className="text-slate-400 text-sm mb-4">P-learn works best with a local Ollama model. You can set this up later in Settings.</p>
             <div className="bg-slate-950 border border-slate-800 rounded-lg p-4 mb-6 text-sm font-mono">
               <p className="text-slate-500 mb-1"># Install Ollama then run:</p>
               <p className="text-green-400">ollama run qwen2.5-coder</p>

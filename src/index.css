@@ -3,10 +3,23 @@
 @tailwind components;
 @tailwind utilities;
 @layer base {
-  :root { color-scheme: dark; }
+  :root { color-scheme: light; }
   body { @apply bg-slate-950 text-slate-100 font-sans antialiased; }
   code, pre { @apply font-mono; }
 }
 @layer utilities {
   .scrollbar-thin { scrollbar-width: thin; scrollbar-color: theme('colors.slate.700') transparent; }
+}
+
+/* White text stays white on solid buttons. */
+.text-white:is(.bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-green-600, .bg-green-700, .bg-red-600, .bg-purple-600) { color: #fff; }
+
+/* Cards: white, rounded and softly raised, as in the pitch deck. */
+main .rounded-xl.bg-slate-900,
+main .rounded-lg.bg-slate-900:is(.p-4, .p-5, .p-6, .p-8),
+main .rounded-lg.bg-slate-800:is(.shadow-sm, .p-4, .p-5, .p-6, .p-8) {
+  background-color: #fff;
+  border-color: theme('colors.slate.800');
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 24px rgb(16 25 58 / 0.07);
 }

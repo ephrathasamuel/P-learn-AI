@@ -16,8 +16,7 @@ const AppContent = () => {
     const updateOnlineStatus = () => setOnline(navigator.onLine);
     window.addEventListener('online', updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
-    document.documentElement.classList.add('dark');
-    setTheme('dark');
+    setTheme('light');
 
     const initialize = async () => {
       const aiAvailable = await aiService.checkAvailability();
@@ -44,7 +43,7 @@ const AppContent = () => {
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
         <div className="text-center">
           <LoadingSpinner size="lg" />
-          <p className="mt-4 text-slate-400 text-sm">Loading P-Learn AI...</p>
+          <p className="mt-4 text-slate-400 text-sm">Loading P-learn...</p>
         </div>
       </div>
     );

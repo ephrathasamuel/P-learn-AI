@@ -17,7 +17,8 @@ export const AppLayout = () => {
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
         <div className="lg:hidden p-3 flex items-center border-b border-slate-800 bg-slate-900">
           <button onClick={() => setSidebarOpen(true)} className="text-slate-300 hover:text-white" aria-label="Open menu"><Menu size={22} /></button>
-          <span className="ml-3 font-semibold text-slate-100">P-Learn AI</span>
+          <span className="ml-3 h-3.5 w-3.5 rounded-full bg-sun" aria-hidden="true" />
+          <span className="ml-2 font-bold text-slate-100">P-learn</span>
         </div>
         <TopBar />
         <OfflineBanner />
