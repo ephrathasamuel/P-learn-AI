@@ -2,6 +2,7 @@ import { generateId, now } from '@/utils/id';
 import type { Quiz, QuizQuestion, QuizAttempt, QuizQuestionType } from '@/types';
 import { quizRepository } from '@/repositories/quiz.repository';
 import { aiService } from '@/ai/ai-service';
+import { DAILY_TOPICS } from '@/data/daily-lessons';
 
 class QuizService {
   async generateQuiz(dayId: string, courseId: string, topic: string, objectives: string[]): Promise<Quiz> {
@@ -20,7 +21,8 @@ Return ONLY a JSON array (no markdown, no explanation) with exactly 5 objects:
       parsedQuestions = JSON.parse(clean);
     } catch (e) {
       console.error('Failed to parse AI quiz response', e);
-      parsedQuestions = [
+      const known = DAILY_TOPICS.find(t => t.lessons.some(l => l.title.toLowerCase() === topic.toLowerCase()));
+      parsedQuestions = known ? known.lessons.map(l => ({ questionText: l.question, questionType: 'multiple_choice', options: l.options, correctAnswer: l.options[l.correctIndex], explanation: l.explanation })) : [
         { questionText: `What is the main concept covered in ${topic}?`, questionType: 'multiple_choice', options: ['Core principles', 'Advanced patterns', 'Edge cases', 'All of the above'], correctAnswer: 'All of the above', explanation: `${topic} covers all these areas.` },
         { questionText: `Which of the following best describes ${topic}?`, questionType: 'multiple_choice', options: ['A programming concept', 'A design pattern', 'A framework feature', 'A data structure'], correctAnswer: 'A programming concept', explanation: `${topic} is fundamentally a programming concept.` },
         { questionText: `When would you use ${topic} in a project?`, questionType: 'multiple_choice', options: ['Always', 'When it solves a specific problem', 'Never', 'Only in production'], correctAnswer: 'When it solves a specific problem', explanation: 'Best practices guide when to apply any concept.' },

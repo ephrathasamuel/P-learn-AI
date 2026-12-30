@@ -16,6 +16,9 @@ import Settings from '@/pages/Settings';
 import Onboarding from '@/pages/Onboarding';
 import DailyLesson from '@/pages/DailyLesson';
 import ClassProgress from '@/pages/ClassProgress';
+import Cards from '@/pages/Cards';
+import Maths from '@/pages/Maths';
+import ExamPlan from '@/pages/ExamPlan';
 
 export const AppRoutes = () => (
   <Routes>
@@ -37,6 +40,9 @@ export const AppRoutes = () => (
       <Route path="/settings" element={<Settings />} />
       <Route path="/daily" element={<DailyLesson />} />
       <Route path="/class" element={<ClassProgress />} />
+      <Route path="/cards" element={<Cards />} />
+      <Route path="/maths" element={<Maths />} />
+      <Route path="/plan" element={<ExamPlan />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>

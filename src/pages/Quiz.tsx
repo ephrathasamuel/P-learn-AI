@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAppStore } from '@/stores/app.store';
 import { quizService } from '@/services/quiz.service';
-import { todayService } from '@/services/today.service';
+import { studyDayRepository } from '@/repositories/study-day.repository';
 import type { Quiz as QuizType, QuizQuestion, QuizAttempt } from '@/types';
 
 export function Quiz() {
@@ -34,14 +34,14 @@ export function Quiz() {
           setState('taking');
         } else {
           setState('generating');
-          const todayData = await todayService.getTodayData(activeCourseId);
-          if (!todayData.day) throw new Error('Day not found');
+          const day = await studyDayRepository.getById(dayId);
+          if (!day) throw new Error('Day not found');
           
           await quizService.generateQuiz(
             dayId,
             activeCourseId,
-            todayData.day.topic,
-            todayData.day.learningObjectives
+            day.topic,
+            day.learningObjectives
           );
           
           const fullData = await quizService.getQuizForDay(dayId);

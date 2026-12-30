@@ -80,7 +80,7 @@ const Jobs = () => {
     <div className="p-6 max-w-6xl mx-auto space-y-6">
       <div>
         <h1 className="text-3xl font-bold text-white">Job Market</h1>
-        <p className="text-slate-400 text-sm mt-1">What employers are hiring for right now</p>
+        <p className="text-slate-400 text-sm mt-1">Sample job listings, to show how this page will work</p>
       </div>
 
       {/* Stat cards */}

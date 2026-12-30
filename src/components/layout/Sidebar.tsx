@@ -1,9 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, CalendarDays, BookOpen, Calendar, Library, Briefcase, TrendingUp, BrainCircuit, MessageSquare, FileText, BarChart, Settings, Sparkles, Users, X } from 'lucide-react';
+import { LayoutDashboard, CalendarDays, BookOpen, Calendar, Library, Briefcase, TrendingUp, BrainCircuit, MessageSquare, FileText, BarChart, Settings, Sparkles, Users, Layers, Sigma, Target, X } from 'lucide-react';
 
 const navItems = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/daily', label: 'Daily Lesson', icon: Sparkles },
+  { path: '/cards', label: 'Cards', icon: Layers },
+  { path: '/maths', label: 'Maths', icon: Sigma },
+  { path: '/plan', label: 'Exam Plan', icon: Target },
   { path: '/today', label: 'Today', icon: CalendarDays },
   { path: '/curriculum', label: 'Curriculum', icon: BookOpen },
   { path: '/calendar', label: 'Calendar', icon: Calendar },

@@ -4,6 +4,7 @@ import { Upload, FileText, CheckCircle, Loader2 } from 'lucide-react';
 import { documentExtractorService } from '@/services/document-extractor.service';
 import { curriculumParserService } from '@/services/curriculum-parser.service';
 import { courseService } from '@/services/course.service';
+import { SAMPLE_CURRICULUM } from '@/data/sample-curriculum';
 import { useAppStore } from '@/stores/app.store';
 import type { ParsedCurriculum, ParsedCurriculumNode } from '@/types';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
@@ -274,6 +275,7 @@ const Curriculum = () => {
               <div><h2 className="font-semibold text-white">Import Curriculum</h2><p className="text-slate-400 text-sm">Upload a file or paste your curriculum text</p></div>
             </div>
             <button onClick={() => setStep('uploading')} className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors">Start Import →</button>
+            <button onClick={() => handleConfirm(curriculumParserService.parse(SAMPLE_CURRICULUM))} className="mt-3 w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-medium transition-colors">Try the sample algebra course</button>
           </div>
         </div>
       )}

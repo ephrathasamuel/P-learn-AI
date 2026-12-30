@@ -59,6 +59,9 @@ export function Today() {
         await todayService.markTaskIncomplete(taskId, data.day.id, activeCourseId);
       } else {
         await todayService.markTaskComplete(taskId, data.day.id, activeCourseId);
+        // Stay on the finished day so its quiz can be taken.
+        const isLastTask = data.tasks.every(t => t.id === taskId || t.status === 'completed');
+        if (isLastTask) return;
       }
       await loadData();
     } catch (e) {
@@ -85,6 +88,11 @@ export function Today() {
   };
 
   const handleSkipDay = async () => {
+    // A finished day is already saved, so only the next day needs loading.
+    if (data?.tasks.length && data.tasks.every(t => t.status === 'completed')) {
+      await loadData();
+      return;
+    }
     if (!activeCourseId) return;
     try {
       await todayService.skipToNextDay(activeCourseId);
@@ -275,7 +283,7 @@ export function Today() {
                   onClick={handleSkipDay}
                   className="text-xs text-slate-500 hover:text-slate-300 transition-colors"
                 >
-                  Skip to Next Day
+                  {tasks.length > 0 && completedTaskCount === tasks.length ? 'Go to Next Day' : 'Skip to Next Day'}
                 </button>
               </div>
             </div>
