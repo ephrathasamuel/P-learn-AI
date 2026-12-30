@@ -1,8 +1,9 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, CalendarDays, BookOpen, Calendar, Library, Briefcase, TrendingUp, BrainCircuit, MessageSquare, FileText, BarChart, Settings, X } from 'lucide-react';
+import { LayoutDashboard, CalendarDays, BookOpen, Calendar, Library, Briefcase, TrendingUp, BrainCircuit, MessageSquare, FileText, BarChart, Settings, Sparkles, Users, X } from 'lucide-react';
 
 const navItems = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { path: '/daily', label: 'Daily Lesson', icon: Sparkles },
   { path: '/today', label: 'Today', icon: CalendarDays },
   { path: '/curriculum', label: 'Curriculum', icon: BookOpen },
   { path: '/calendar', label: 'Calendar', icon: Calendar },
@@ -13,6 +14,7 @@ const navItems = [
   { path: '/tutor', label: 'AI Tutor', icon: MessageSquare },
   { path: '/notes', label: 'Notes', icon: FileText },
   { path: '/progress', label: 'Progress', icon: BarChart },
+  { path: '/class', label: 'Class', icon: Users },
   { path: '/settings', label: 'Settings', icon: Settings },
 ];
 
